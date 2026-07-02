@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US vs Belgium Watch Party Poll</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0a3161 0%, #b31942 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 36px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .flag-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .flag {
+      font-size: 52px;
+      line-height: 1;
+    }
+
+    .vs {
+      font-size: 20px;
+      font-weight: 800;
+      color: #555;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #0a3161;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .details {
+      text-align: center;
+      color: #b31942;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .location-note {
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+      margin-bottom: 32px;
+      font-style: italic;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e8e8e8;
+      margin: 0 0 28px;
+    }
+
+    form { display: flex; flex-direction: column; gap: 0; }
+
+    .name-group {
+      margin-bottom: 20px;
+    }
+
+    .name-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .name-group input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .name-group input:focus {
+      border-color: #0a3161;
+    }
+
+    .question {
+      font-weight: 700;
+      font-size: 16px;
+      color: #222;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option:hover {
+      border-color: #0a3161;
+      background: #f0f4ff;
+    }
+
+    .option input[type="radio"] {
+      accent-color: #0a3161;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option input[type="radio"]:checked + .option-content .option-label {
+      color: #0a3161;
+      font-weight: 700;
+    }
+
+    .option:has(input:checked) {
+      border-color: #0a3161;
+      background: #f0f4ff;
+    }
+
+    .option-content { display: flex; flex-direction: column; }
+
+    .option-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .option-desc {
+      font-size: 12px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    .submit-btn {
+      background: #0a3161;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      width: 100%;
+    }
+
+    .submit-btn:hover { background: #0d3d7a; }
+    .submit-btn:active { transform: scale(0.98); }
+
+    .thank-you {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .thank-you .check { font-size: 56px; margin-bottom: 12px; }
+
+    .thank-you h2 {
+      font-size: 22px;
+      color: #0a3161;
+      margin-bottom: 8px;
+    }
+
+    .thank-you p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .results-link {
+      margin-top: 20px;
+      display: inline-block;
+      font-size: 13px;
+      color: #b31942;
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+    }
+
+    #results-section {
+      display: none;
+      margin-top: 28px;
+      border-top: 1px solid #eee;
+      padding-top: 22px;
+    }
+
+    #results-section h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 14px;
+    }
+
+    .result-bar-row {
+      margin-bottom: 10px;
+    }
+
+    .result-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 4px;
+    }
+
+    .bar-bg {
+      background: #eee;
+      border-radius: 99px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+
+    .bar-yes   { background: #0a3161; }
+    .bar-no    { background: #b31942; }
+    .bar-maybe { background: #f0a500; }
+
+    .total-note {
+      text-align: right;
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="flag-row">
+    <span class="flag">🇺🇸</span>
+    <span class="vs">VS</span>
+    <span class="flag">🇧🇪</span>
+  </div>
+
+  <h1>USA vs Belgium Watch Party</h1>
+  <p class="subtitle">FIFA World Cup 2026</p>
+  <p class="details">Monday, July 6 &nbsp;·&nbsp; 8:00 PM</p>
+  <p class="location-note">📍 Lexington &mdash; location TBD based on final headcount</p>
+
+  <div class="divider"></div>
+
+  <div id="form-section">
+    <form id="poll-form" onsubmit="submitPoll(event)">
+      <div class="name-group">
+        <label for="name">Your name</label>
+        <input id="name" type="text" placeholder="First Last" required autocomplete="name" />
+      </div>
+
+      <p class="question">Will you be joining us? 🎉</p>
+
+      <div class="options">
+        <label class="option">
+          <input type="radio" name="rsvp" value="yes" required />
+          <div class="option-content">
+            <span class="option-label">✅ Yes, I'm in!</span>
+            <span class="option-desc">Count me in — I'll be there</span>
+          </div>
+        </label>
+
+        <label class="option">
+          <input type="radio" name="rsvp" value="maybe" />
+          <div class="option-content">
+            <span class="option-label">🤔 Maybe</span>
+            <span class="option-desc">I'll try — depends on schedule</span>
+          </div>
+        </label>
+
+        <label class="option">
+          <input type="radio" name="rsvp" value="no" />
+          <div class="option-content">
+            <span class="option-label">❌ Can't make it</span>
+            <span class="option-desc">Wish I could, but I'll miss this one</span>
+          </div>
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit RSVP</button>
+    </form>
+  </div>
+
+  <div class="thank-you" id="thank-you">
+    <div class="check">🎉</div>
+    <h2>You're on the list!</h2>
+    <p>Thanks for responding. We'll send out the final location once headcount is confirmed. <strong>Let's go USA! 🇺🇸</strong></p>
+    <button class="results-link" onclick="toggleResults()">See current responses ▾</button>
+    <div id="results-section">
+      <h3>Current responses</h3>
+      <div id="bar-yes" class="result-bar-row">
+        <div class="result-bar-label"><span>✅ Yes</span><span id="pct-yes">0%</span></div>
+        <div class="bar-bg"><div class="bar-fill bar-yes" id="fill-yes" style="width:0%"></div></div>
+      </div>
+      <div id="bar-maybe" class="result-bar-row">
+        <div class="result-bar-label"><span>🤔 Maybe</span><span id="pct-maybe">0%</span></div>
+        <div class="bar-bg"><div class="bar-fill bar-maybe" id="fill-maybe" style="width:0%"></div></div>
+      </div>
+      <div id="bar-no" class="result-bar-row">
+        <div class="result-bar-label"><span>❌ Can't make it</span><span id="pct-no">0%</span></div>
+        <div class="bar-bg"><div class="bar-fill bar-no" id="fill-no" style="width:0%"></div></div>
+      </div>
+      <p class="total-note" id="total-note"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'watch_party_responses';
+
+  function getResponses() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
+  }
+
+  function saveResponse(name, rsvp) {
+    const responses = getResponses();
+    responses.push({ name, rsvp, ts: new Date().toISOString() });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+    return responses;
+  }
+
+  function renderResults(responses) {
+    const counts = { yes: 0, maybe: 0, no: 0 };
+    responses.forEach(r => { if (counts[r.rsvp] !== undefined) counts[r.rsvp]++; });
+    const total = responses.length || 1;
+
+    ['yes', 'maybe', 'no'].forEach(k => {
+      const pct = Math.round((counts[k] / total) * 100);
+      document.getElementById('pct-' + k).textContent = pct + '%';
+      document.getElementById('fill-' + k).style.width = pct + '%';
+    });
+
+    document.getElementById('total-note').textContent =
+      responses.length + ' response' + (responses.length !== 1 ? 's' : '') + ' total';
+  }
+
+  function toggleResults() {
+    const sec = document.getElementById('results-section');
+    const btn = document.querySelector('.results-link');
+    if (sec.style.display === 'block') {
+      sec.style.display = 'none';
+      btn.textContent = 'See current responses ▾';
+    } else {
+      sec.style.display = 'block';
+      btn.textContent = 'Hide responses ▴';
+      renderResults(getResponses());
+    }
+  }
+
+  function submitPoll(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const rsvp = document.querySelector('input[name="rsvp"]:checked').value;
+    const responses = saveResponse(name, rsvp);
+
+    document.getElementById('form-section').style.display = 'none';
+    const ty = document.getElementById('thank-you');
+    ty.style.display = 'block';
+
+    if (rsvp === 'no') {
+      ty.querySelector('h2').textContent = "Thanks for letting us know!";
+      ty.querySelector('p').innerHTML = "We'll miss you, " + name.split(' ')[0] + "! Hopefully next time. <strong>Go USA! 🇺🇸</strong>";
+    } else if (rsvp === 'maybe') {
+      ty.querySelector('h2').textContent = "Got it — fingers crossed!";
+      ty.querySelector('p').innerHTML = "We hope you can make it, " + name.split(' ')[0] + "! We'll share the final location once headcount is set.";
+    } else {
+      ty.querySelector('p').innerHTML = "Thanks for responding, " + name.split(' ')[0] + "! We'll send out the final location once headcount is confirmed. <strong>Let's go USA! 🇺🇸</strong>";
+    }
+  }
+</script>
+
+</body>
+</html>
